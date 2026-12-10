@@ -832,11 +832,6 @@ export const HealthcarePage: React.FC<HealthcarePageProps> = ({
                 Zpět na hlavní přehled
               </button>
             </div>
-
-            {/* Footer copyright */}
-            <div className="pt-12 mt-12 border-t border-white/10 text-center text-white/50 text-[11px] md:text-xs">
-              &copy; 2026 MELITE. Všechna práva vyhrazena.
-            </div>
           </ScrollReveal>
         </div>
       </section>

@@ -11,7 +11,7 @@ export const FAQ: React.FC = () => {
   };
 
   return (
-    <section className="py-12 md:py-24 bg-gradient-to-b from-[#f0f9ff] to-white">
+    <section id="faq" className="py-12 md:py-24 bg-gradient-to-b from-[#f0f9ff] to-white">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <ScrollReveal>
           <div className="text-center mb-16">

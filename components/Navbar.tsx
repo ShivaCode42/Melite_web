@@ -5,9 +5,14 @@ import { NAV_LINKS, SOLUTION_INDUSTRIES, SOLUTION_DEPARTMENTS } from '../constan
 interface NavbarProps {
   onNavigate?: (href: string) => void;
   isSubpage?: boolean;
+  onOpenConsultation?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onNavigate, isSubpage = false }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onNavigate,
+  isSubpage = false,
+  onOpenConsultation,
+}) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSolutionsOpen, setIsSolutionsOpen] = useState(false);
@@ -53,6 +58,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, isSubpage = false })
     e.preventDefault();
     setIsOpen(false);
     setIsSolutionsOpen(false);
+    setIsMobileSolutionsOpen(false);
 
     if (onNavigate) {
       onNavigate(href);
@@ -254,17 +260,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, isSubpage = false })
           
           {/* Contact Button */}
           <div className="hidden md:block">
-            <a
-              href="#kontakt"
-              onClick={(e) => handleLinkClick(e, '#kontakt')}
-              className={`px-5 py-2.5 rounded-sm text-sm font-medium transition-all duration-300 shadow-sm ${
+            <button
+              type="button"
+              onClick={() => {
+                setIsOpen(false);
+                setIsSolutionsOpen(false);
+                onOpenConsultation?.();
+              }}
+              className={`px-5 py-2.5 rounded-sm text-sm font-medium transition-all duration-300 shadow-sm cursor-pointer ${
                 isSolid
                   ? 'bg-[#1a5bb5] hover:bg-blue-700 text-white'
                   : 'bg-[#1a5bb5] hover:bg-blue-600 text-white'
               }`}
             >
               Kontaktujte nás
-            </a>
+            </button>
           </div>
 
           {/* Mobile hamburger button */}
@@ -398,13 +408,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, isSubpage = false })
             </a>
           ))}
 
-          <a
-            href="#kontakt"
-            onClick={(e) => handleLinkClick(e, '#kontakt')}
+          <button
+            type="button"
+            onClick={() => {
+              setIsOpen(false);
+              setIsMobileSolutionsOpen(false);
+              onOpenConsultation?.();
+            }}
             className="block w-full text-center text-white bg-[#1a5bb5] hover:bg-blue-600 px-3 py-3 rounded-md text-base font-medium mt-4 transition-colors shadow-sm"
           >
             Kontaktujte nás
-          </a>
+          </button>
         </div>
       </div>
     </nav>

@@ -27,7 +27,7 @@ export const ContactCTA: React.FC = () => {
         </ScrollReveal>
 
         {/* Contact Boxes Container */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-6xl mx-auto mb-32">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-6xl mx-auto mb-10">
           
           {/* Address Box */}
           <ScrollReveal delay={200} className="h-full">
@@ -67,13 +67,6 @@ export const ContactCTA: React.FC = () => {
             </div>
           </ScrollReveal>
         </div>
-
-        {/* Footer/Copyright Section matching the image line */}
-        <ScrollReveal delay={500}>
-          <div className="pt-12 border-t border-white/10 text-center text-white/50 text-[11px] md:text-xs tracking-tight">
-            &copy; 2026 MELITE. Všechna práva vyloučena.
-          </div>
-        </ScrollReveal>
       </div>
     </section>
   );

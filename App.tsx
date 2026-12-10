@@ -20,10 +20,15 @@ import { EnergetikaUtilityPage } from './components/EnergetikaUtilityPage';
 import { LegalDepartmentPage } from './components/LegalDepartmentPage';
 import { ComplianceDepartmentPage } from './components/ComplianceDepartmentPage';
 import { RecordManagementPage } from './components/RecordManagementPage';
+import { AboutUsPage } from './components/AboutUsPage';
+import { PartnersPage } from './components/PartnersPage';
+import { Footer } from './components/Footer';
+import { ConsultationModal } from './components/ConsultationModal';
 import { IndustrySolutionsWidget } from './components/IndustrySolutionsWidget';
 import { INDUSTRY_DETAILS } from './constants';
 
 const App: React.FC = () => {
+  const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [currentPath, setCurrentPath] = useState<string>(() => {
     return window.location.pathname || '/';
   });
@@ -103,6 +108,22 @@ const App: React.FC = () => {
       currentPath === '/reseni/record-management/'
     ) {
       document.title = 'Record management — Mějte pod kontrolou, co uchovat, co skartovat a co o tom doložit | SIESE';
+    } else if (
+      currentPath === '/kdo-jsme' ||
+      currentPath === '/kdo-jsme/' ||
+      currentPath === '/o-nas' ||
+      currentPath === '/o-nas/' ||
+      currentPath === '/about-us' ||
+      currentPath === '/about-us/'
+    ) {
+      document.title = 'Kdo jsme — Společnost MELITE a platforma SIESE | MELITE';
+    } else if (
+      currentPath === '/pro-partnery' ||
+      currentPath === '/pro-partnery/' ||
+      currentPath === '/partneri' ||
+      currentPath === '/partneri/'
+    ) {
+      document.title = 'Pro partnery — Partnerský program MELITE a SIESE | MELITE';
     } else if (currentPath.startsWith('/reseni/')) {
       const id = currentPath.replace('/reseni/', '').replace(/\/$/, '');
       const ind = INDUSTRY_DETAILS[id];
@@ -229,6 +250,20 @@ const App: React.FC = () => {
     currentPath === '/record-management/' || 
     currentPath === '/reseni/record-management/';
 
+  const isAboutUsRoute =
+    currentPath === '/kdo-jsme' ||
+    currentPath === '/kdo-jsme/' ||
+    currentPath === '/o-nas' ||
+    currentPath === '/o-nas/' ||
+    currentPath === '/about-us' ||
+    currentPath === '/about-us/';
+
+  const isPartnersRoute =
+    currentPath === '/pro-partnery' ||
+    currentPath === '/pro-partnery/' ||
+    currentPath === '/partneri' ||
+    currentPath === '/partneri/';
+
   const industryId = currentPath.startsWith('/reseni/') 
     ? currentPath.replace('/reseni/', '').replace(/\/$/, '') 
     : null;
@@ -255,12 +290,23 @@ const App: React.FC = () => {
     isLegalRoute ||
     isComplianceRoute ||
     isRecordManagementRoute ||
+    isAboutUsRoute ||
+    isPartnersRoute ||
     currentIndustry
   );
 
   return (
     <div className="min-h-screen bg-white text-gray-900 font-sans">
-      <Navbar onNavigate={handleNavigate} isSubpage={isSubpage} />
+      <Navbar
+        onNavigate={handleNavigate}
+        isSubpage={isSubpage}
+        onOpenConsultation={() => setIsContactModalOpen(true)}
+      />
+
+      <ConsultationModal
+        isOpen={isContactModalOpen}
+        onClose={() => setIsContactModalOpen(false)}
+      />
       
       {isTelekomunikaceRoute ? (
         <TelecommunicationsPage 
@@ -307,6 +353,15 @@ const App: React.FC = () => {
           onNavigateHome={() => handleNavigate('/')} 
           onNavigateToSection={handleNavigate}
         />
+      ) : isAboutUsRoute ? (
+        <AboutUsPage
+          onNavigateHome={() => handleNavigate('/')}
+          onNavigateToSection={handleNavigate}
+        />
+      ) : isPartnersRoute ? (
+        <PartnersPage
+          onNavigateHome={() => handleNavigate('/')}
+        />
       ) : currentIndustry ? (
         <>
           <IndustryPage 
@@ -331,6 +386,8 @@ const App: React.FC = () => {
           <ContactCTA />
         </>
       )}
+
+      <Footer onNavigate={handleNavigate} currentPath={currentPath} />
     </div>
   );
 };

@@ -213,11 +213,29 @@ export interface NavLink {
   hasDropdown?: boolean;
 }
 
+export interface AboutSubLink {
+  id: string;
+  name: string;
+  href: string;
+  description: string;
+  icon: any;
+}
+
+export const ABOUT_LINKS: AboutSubLink[] = [
+  {
+    id: 'kdo-jsme',
+    name: 'Kdo jsme',
+    href: '/kdo-jsme',
+    description: 'Představení společnosti MELITE, našeho poslání a ochrany dat.',
+    icon: Building2,
+  },
+];
+
 export const NAV_LINKS: NavLink[] = [
   { name: 'Řešení', href: '#reseni', hasDropdown: true },
   { name: 'Produkty', href: '#produkty' },
-  { name: 'O nás', href: '#o-nas' },
-  { name: 'Kontakt', href: '#kontakt' },
+  { name: 'O nás', href: '/kdo-jsme' },
+  { name: 'Pro partnery', href: '/pro-partnery' },
 ];
 
 export const PROBLEMS = [
