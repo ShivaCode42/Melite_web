@@ -44,7 +44,7 @@ export const IndustryPage: React.FC<IndustryPageProps> = ({
                 <button
                   key={item.id}
                   onClick={() => onSelectIndustry(item.href)}
-                  className={`text-xs px-3 py-1.5 rounded-full whitespace-nowrap transition-all ${
+                  className={`text-xs px-3 py-1.5 rounded-md whitespace-nowrap transition-all ${
                     isActive
                       ? 'bg-[#1a5bb5] text-white font-medium shadow-sm'
                       : 'bg-white text-gray-600 hover:bg-blue-50 hover:text-[#1a5bb5] border border-blue-100'

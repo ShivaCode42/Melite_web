@@ -416,7 +416,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
                 <div className="flex-grow flex flex-col justify-center items-center">
                   <a
                     href={`mailto:${CONTACT_DETAILS.email}`}
-                    className="w-full max-w-sm bg-white text-[#1e6cd9] hover:bg-blue-50 text-center py-5 rounded-xl text-lg font-bold transition-all shadow-lg active:scale-[0.98] mb-6"
+                    className="w-full max-w-sm bg-white text-[#1e6cd9] hover:bg-blue-50 text-center py-5 rounded-md text-lg font-bold transition-all shadow-lg active:scale-[0.98] mb-6"
                   >
                     Napsat zprávu
                   </a>

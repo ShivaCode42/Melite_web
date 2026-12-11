@@ -267,7 +267,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 setIsSolutionsOpen(false);
                 onOpenConsultation?.();
               }}
-              className={`px-5 py-2.5 rounded-sm text-sm font-medium transition-all duration-300 shadow-sm cursor-pointer ${
+              className={`px-5 py-2.5 rounded-md text-sm font-medium transition-all duration-300 shadow-sm cursor-pointer ${
                 isSolid
                   ? 'bg-[#1a5bb5] hover:bg-blue-700 text-white'
                   : 'bg-[#1a5bb5] hover:bg-blue-600 text-white'

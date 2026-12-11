@@ -115,7 +115,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           {/* Main Action Button — opens user's email client */}
           <a
             href={mailtoUrl}
-            className="w-full max-w-md bg-white text-[#1a5bb5] hover:bg-blue-50 font-bold py-4 px-6 rounded-xl text-base sm:text-lg shadow-xl hover:shadow-2xl transition-all transform active:scale-[0.98] flex items-center justify-center gap-2.5 mb-6 group cursor-pointer"
+            className="w-full max-w-md bg-white text-[#1a5bb5] hover:bg-blue-50 font-bold py-4 px-6 rounded-md text-base sm:text-lg shadow-xl hover:shadow-2xl transition-all transform active:scale-[0.98] flex items-center justify-center gap-2.5 mb-6 group cursor-pointer"
           >
             <Mail size={20} className="text-[#1a5bb5] group-hover:scale-110 transition-transform" />
             <span>Napsat zprávu</span>

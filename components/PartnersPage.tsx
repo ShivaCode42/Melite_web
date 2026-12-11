@@ -349,7 +349,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) =>
                     <button
                       type="button"
                       onClick={() => openConsultation(`Partnerský program — ${type.title}`)}
-                      className="mt-auto w-full bg-[#1a5bb5] hover:bg-blue-700 text-white font-semibold py-3 px-5 rounded-lg text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-xs cursor-pointer"
+                      className="mt-auto w-full bg-[#1a5bb5] hover:bg-blue-700 text-white font-semibold py-3 px-5 rounded-md text-sm transition-colors inline-flex items-center justify-center gap-2 shadow-xs cursor-pointer"
                     >
                       <span>Kontaktovat</span>
                       <ArrowRight size={15} />
@@ -385,7 +385,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) =>
                 href="https://www.nesax.cz/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-blue-200 text-[#1a5bb5] hover:bg-[#f0f7ff] text-sm font-semibold transition-colors"
+                className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-md border border-blue-200 text-[#1a5bb5] hover:bg-[#f0f7ff] text-sm font-semibold transition-colors"
               >
                 <span>Navštívit nesax.cz</span>
                 <ExternalLink size={15} />

@@ -387,7 +387,11 @@ const App: React.FC = () => {
         </>
       )}
 
-      <Footer onNavigate={handleNavigate} currentPath={currentPath} />
+      <Footer
+        onNavigate={handleNavigate}
+        currentPath={currentPath}
+        onOpenConsultation={() => setIsContactModalOpen(true)}
+      />
     </div>
   );
 };

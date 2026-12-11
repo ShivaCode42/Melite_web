@@ -82,7 +82,7 @@ export const Adaptability: React.FC = () => {
                       </div>
                     </div>
                     <div className="p-4">
-                      <button className="bg-[#1e6cd9] text-white text-xs px-3 py-1.5 rounded-sm mb-4 font-medium shadow-sm hover:bg-blue-600 transition-colors">
+                      <button className="bg-[#1e6cd9] text-white text-xs px-3 py-1.5 rounded-md mb-4 font-medium shadow-sm hover:bg-blue-600 transition-colors">
                         Přenést dokumenty
                       </button>
                       <div className="space-y-2">
