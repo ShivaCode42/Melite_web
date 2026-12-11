@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { ScrollReveal } from './ScrollReveal';
 import { ConsultationModal } from './ConsultationModal';
-import officeOverviewImg from '../src/assets/images/melite_company_overview_1796929635248.jpg';
 import {
   ArrowLeft,
   ArrowRight,
@@ -25,17 +24,17 @@ const PARTNER_BENEFITS = [
     icon: ShieldCheck,
     title: 'Ověřená platforma SIESE',
     description:
-      'Nabídněte klientům dlouhodobou důvěryhodnou archivaci s automatickou obnovou časových razítek a plnou průkazností záznamů.',
+      'Nabídněte klientům spolehlivou technologii pro dlouhodobou archivaci za podmínek, které konkurence nenabízí.',
   },
   {
     icon: Code2,
-    title: 'Rychlá integrace přes REST API',
+    title: 'Snadná integrace přes REST API',
     description:
       'Propojte SIESE s ERP, CRM, DMS nebo spisovou službou pomocí standardizovaných konektorů a přehledné technické dokumentace.',
   },
   {
     icon: Wrench,
-    title: 'Přímá podpora vývojářů v Brně',
+    title: 'Přímá podpora našeho vývoje',
     description:
       'Po celou dobu přípravy nabídky, pilotního provozu i ostrého nasazení máte k dispozici zkušený tým specialistů MELITE.',
   },
@@ -234,7 +233,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) =>
             <ScrollReveal direction="up" delay={50}>
               <div className="aspect-video w-full rounded-2xl overflow-hidden border border-blue-100 shadow-sm bg-[#0d2346]">
                 <img
-                  src={officeOverviewImg}
+                  src="/assets/aistudio/Gemini_Generated_Image_d8994kd8994kd899_68aab368.jpeg"
                   alt="Partnerství se společností MELITE a platformou SIESE"
                   className="w-full h-full object-cover"
                 />
@@ -272,7 +271,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) =>
                 Proč s námi spolupracovat
               </h2>
               <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-light mb-7">
-                Získáte spolehlivou technologii, otevřenou integraci a stabilního českého partnera s více než desetiletou praxí v podnikových systémech.
+                Kromě spohlivé technologie získáte i stabilního partnera s dlouholetou praxí v podnikových systémech.
               </p>
               <button
                 onClick={() => openConsultation('Proč s námi spolupracovat — Partnerský program')}

@@ -50,7 +50,7 @@ export const ContactCTA: React.FC = () => {
             <div className="bg-white/5 backdrop-blur-sm border border-white/20 p-8 md:p-12 rounded-xl h-full flex flex-col transition-all hover:bg-white/10">
               <h3 className="text-white font-bold text-2xl mb-16 leading-tight">
                 Kontaktujte nás na mailu <br />
-                <a href={`mailto:${CONTACT_DETAILS.email}`} className="underline hover:text-blue-100 transition-colors">{CONTACT_DETAILS.email}</a> nebo 👇
+                <a href={`mailto:${CONTACT_DETAILS.email}`} className="underline hover:text-blue-100 transition-colors">{CONTACT_DETAILS.email}</a> nebo tlačítkem níže
               </h3>
               
               <div className="flex-grow flex flex-col justify-center items-center">

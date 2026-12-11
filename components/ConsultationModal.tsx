@@ -90,7 +90,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             >
               {email}
             </a>{' '}
-            nebo 👇
+            nebo tlačítkem níže
           </h3>
 
           {/* Copy email helper */}

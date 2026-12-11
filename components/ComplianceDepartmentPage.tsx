@@ -154,9 +154,6 @@ export const ComplianceDepartmentPage: React.FC<ComplianceDepartmentPageProps> =
         <div className="max-w-6xl mx-auto">
           <ScrollReveal>
             <div className="text-center max-w-3xl mx-auto mb-12">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#1a5bb5] block mb-2">
-                Klíčové regulatorní scénáře
-              </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
                 Situace, ve kterých potřebujete mít záznamy pod kontrolou
               </h2>
@@ -223,15 +220,9 @@ export const ComplianceDepartmentPage: React.FC<ComplianceDepartmentPageProps> =
         <div className="max-w-6xl mx-auto">
           <ScrollReveal>
             <div className="text-center max-w-3xl mx-auto mb-14">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#1a5bb5] block mb-2">
-                Běžná praxe a rizika
-              </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-4">
-                Co se ukáže, když potřebujete doložit, že pravidla fungovala
+                Slepá místa, která odhalí až kontrola
               </h2>
-              <p className="text-gray-600 text-sm md:text-base font-light">
-                Bez centrální a technicky garantované evidence se z každého auditu stává časově náročná a riziková rekonstrukce.
-              </p>
             </div>
           </ScrollReveal>
 
@@ -261,10 +252,10 @@ export const ComplianceDepartmentPage: React.FC<ComplianceDepartmentPageProps> =
                     <History size={20} />
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 mb-3">
-                    Životní cyklus dokumentu se rekonstruuje zpětně
+                    Životní cyklus dokumentu se sestavuje zpětně
                   </h3>
                   <p className="text-sm text-gray-600 font-light leading-relaxed">
-                    Kontrola chce vědět, kdy byl záznam uložen, jak s ním bylo nakládáno a jak uchovávání skončilo. Podklady jsou v několika systémech, e-mailech a interní evidenci. Sestavení zabere čas a nemusí dát úplný obraz.
+                    Auditor chce vědět, kdy byl záznam uložen, jak s ním bylo nakládáno a kdy proběhla skartace. Podklady jsou v několika systémech, e-mailech a interní evidenci. Sestavení zabírá čas a některé informace se zpětně těžko dohledávají.
                   </p>
                 </div>
               </div>
@@ -519,11 +510,8 @@ export const ComplianceDepartmentPage: React.FC<ComplianceDepartmentPageProps> =
                 <span>Budoucí rozšíření</span>
               </div>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-4">
-                Připravujeme: přehled výjimek
+                Automatizovaná kontrola podle stanovených pravidel a nařízení
               </h2>
-              <p className="text-gray-600 text-sm md:text-base font-light">
-                Automatizovaný dohled a včasná detekce nesouladu se stanovenými pravidly.
-              </p>
             </div>
           </ScrollReveal>
 

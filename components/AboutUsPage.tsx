@@ -1,8 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ScrollReveal } from './ScrollReveal';
 import { ConsultationModal } from './ConsultationModal';
 import { CONTACT_DETAILS } from '../constants';
-import officeOverviewImg from '../src/assets/images/melite_company_overview_1796929635248.jpg';
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,10 +11,8 @@ import {
   History,
   Lock,
   Phone,
-  Play,
   ShieldCheck,
   Users,
-  X,
 } from 'lucide-react';
 
 interface AboutUsPageProps {
@@ -40,7 +37,7 @@ const PROFILE_CARDS: ProfileCardData[] = [
   {
     id: 'technologicke-zazemi',
     icon: Cpu,
-    title: 'Technologické zázemí',
+    title: 'Špičkové technologie',
     description: 'Řešení provozujeme na prověřených platformách s možností bezpečného hybridního nasazení i ve vašem vlastním prostředí (on-premise).',
   },
   {
@@ -69,20 +66,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [modalSubject, setModalSubject] = useState<string>('Společnost MELITE — Kdo jsme');
-  const [isOverviewOpen, setIsOverviewOpen] = useState(false);
   const [activeAnchor, setActiveAnchor] = useState<string>('#prehled-spolecnosti');
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setIsOverviewOpen(false);
-      }
-    };
-    if (isOverviewOpen) {
-      document.addEventListener('keydown', handleKeyDown);
-    }
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [isOverviewOpen]);
 
   const openConsultation = (subject?: string) => {
     setModalSubject(subject || 'Společnost MELITE — Kdo jsme');
@@ -113,81 +97,6 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
         onClose={() => setIsModalOpen(false)}
         industryName={modalSubject}
       />
-
-      {/* Company Overview Interactive Modal */}
-      {isOverviewOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65 backdrop-blur-sm"
-          onClick={() => setIsOverviewOpen(false)}
-        >
-          <div
-            className="relative bg-white text-gray-900 rounded-2xl shadow-2xl max-w-2xl w-full border border-blue-100 overflow-hidden"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="bg-gradient-to-r from-[#1e6cd9] to-[#0d3b82] text-white px-6 py-5 flex items-center justify-between">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-blue-200 block mb-1">
-                  Přehled společnosti
-                </span>
-                <h3 className="text-xl font-bold">MELITE a platforma SIESE v kostce</h3>
-              </div>
-              <button
-                onClick={() => setIsOverviewOpen(false)}
-                className="p-2 rounded-full text-white/80 hover:text-white hover:bg-white/10 transition-colors"
-                aria-label="Zavřít přehled"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <div className="p-6 sm:p-8 space-y-5">
-              <p className="text-sm sm:text-base text-gray-700 leading-relaxed font-light">
-                Od roku 2013 pomáháme organizacím převést správu důležitých dokumentů do jednotné, dlouhodobě ověřitelné podoby. SIESE propojuje vaše stávající systémy s bezpečným archivem a automatickou obnovou časových razítek.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-                <div className="bg-[#f0f7ff] border border-blue-100 rounded-xl p-4">
-                  <div className="text-2xl font-bold text-[#1a5bb5] tabular-nums mb-1">2013</div>
-                  <div className="text-xs text-gray-600 leading-snug">
-                    Vývoj podnikových IT systémů v Brně pro přední české firmy
-                  </div>
-                </div>
-                <div className="bg-[#f0f7ff] border border-blue-100 rounded-xl p-4">
-                  <div className="text-2xl font-bold text-[#1a5bb5] tabular-nums mb-1">24/7</div>
-                  <div className="text-xs text-gray-600 leading-snug">
-                    Nepřetržitá technická podpora a dohled nad dostupností
-                  </div>
-                </div>
-                <div className="bg-[#f0f7ff] border border-blue-100 rounded-xl p-4">
-                  <div className="text-2xl font-bold text-[#1a5bb5] tabular-nums mb-1">eIDAS</div>
-                  <div className="text-xs text-gray-600 leading-snug">
-                    Kvalifikovaná razítka, pečeti a řízení retenčního cyklu
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex flex-col sm:flex-row items-center justify-end gap-3 pt-4 border-t border-gray-100">
-                <button
-                  onClick={() => setIsOverviewOpen(false)}
-                  className="w-full sm:w-auto px-5 py-2.5 rounded-lg border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
-                >
-                  Zavřít
-                </button>
-                <button
-                  onClick={() => {
-                    setIsOverviewOpen(false);
-                    openConsultation('Přehled společnosti MELITE');
-                  }}
-                  className="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-[#1a5bb5] hover:bg-blue-700 text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2"
-                >
-                  <span>Domluvit konzultaci</span>
-                  <ArrowRight size={16} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* Top Breadcrumb Navigation */}
       <div className="bg-[#f0f7ff] border-b border-blue-100/80 py-3.5 px-4 sm:px-6 lg:px-8">
@@ -287,36 +196,14 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
       <section id="prehled-spolecnosti" className="py-16 md:py-24 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-            {/* Left Media Showcase Card ("Sledovat přehled") */}
+            {/* Left Image Card */}
             <ScrollReveal direction="up" delay={50}>
-              <div
-                onClick={() => setIsOverviewOpen(true)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setIsOverviewOpen(true);
-                  }
-                }}
-                className="group relative aspect-video w-full rounded-2xl overflow-hidden border border-blue-100 shadow-sm cursor-pointer bg-[#0d2346]"
-              >
+              <div className="aspect-video w-full rounded-2xl overflow-hidden border border-blue-100 shadow-sm bg-[#0d2346]">
                 <img
-                  src={officeOverviewImg}
+                  src="/assets/aistudio/Gemini_Generated_Image_ez8t5tez8t5tez8t_62b040da.jpeg"
                   alt="Kanceláře a vývojové zázemí společnosti MELITE"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d2346]/80 via-[#0d2346]/30 to-transparent flex flex-col items-center justify-center p-6 text-center transition-colors group-hover:from-[#0d2346]/85">
-                  <div className="w-16 h-16 rounded-full bg-white text-[#1a5bb5] flex items-center justify-center shadow-xl mb-4 transition-transform duration-300 group-hover:scale-110">
-                    <Play size={26} className="ml-1 fill-current" />
-                  </div>
-                  <span className="text-white font-semibold text-base tracking-wide">
-                    Sledovat přehled
-                  </span>
-                  <span className="text-blue-200 text-xs mt-1 font-light">
-                    MELITE a architektura platformy SIESE
-                  </span>
-                </div>
               </div>
             </ScrollReveal>
 
@@ -523,7 +410,7 @@ export const AboutUsPage: React.FC<AboutUsPageProps> = ({
                   >
                     {CONTACT_DETAILS.email}
                   </a>{' '}
-                  nebo 👇
+                  nebo tlačítkem níže
                 </h3>
 
                 <div className="flex-grow flex flex-col justify-center items-center">

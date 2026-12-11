@@ -155,7 +155,6 @@ export const RecordManagementPage: React.FC<RecordManagementPageProps> = ({
           <ScrollReveal>
             <div className="text-center max-w-3xl mx-auto mb-12">
               <span className="text-xs font-bold uppercase tracking-widest text-[#1a5bb5] block mb-2">
-                Reálné výzvy v praxi
               </span>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight">
                 Co už dnes řešíte
@@ -210,7 +209,7 @@ export const RecordManagementPage: React.FC<RecordManagementPageProps> = ({
                   </h3>
                 </div>
                 <p className="text-sm text-gray-600 font-light leading-relaxed">
-                  Které záznamy se uchovávají, kterým skončila lhůta a co už bylo skartováno? Bez evidence se odpověď skládá z tabulek, systémů a paměti lidí.
+                  Které záznamy se uchovávají, kterým skončila platnost a co už bylo skartováno? Bez jednotné evidence se odpověď skládá z několika systémů a paměti lidí, což je pracné a nespolehlivé.
                 </p>
               </div>
             </ScrollReveal>
@@ -224,11 +223,8 @@ export const RecordManagementPage: React.FC<RecordManagementPageProps> = ({
           <ScrollReveal>
             <div className="text-center max-w-3xl mx-auto mb-14">
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-4">
-                Kde správa záznamů zbytečně komplikuje práci
+                Kde správa záznamů drhne
               </h2>
-              <p className="text-gray-600 text-sm md:text-base font-light">
-                Chybějící provázanost mezi pravidly a technickou realizací vede ke ztrátě kontroly nad životním cyklem dokumentů.
-              </p>
             </div>
           </ScrollReveal>
 
@@ -241,10 +237,10 @@ export const RecordManagementPage: React.FC<RecordManagementPageProps> = ({
                     <Sliders size={20} />
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 mb-3">
-                    Pravidla jsou v tabulce, systémy se neshodnou
+                    Pravidla na papíře, chaos v systémech
                   </h3>
                   <p className="text-sm text-gray-600 font-light leading-relaxed">
-                    Skartační plán existuje, ale DMS, SharePoint, e-mail a ERP ho uplatňují každý jinak. Kontrola výjimek zůstává na lidech.
+                    Skartační plán máte, ale DMS, SharePoint, e-mail i ERP fungují každý jinek. Hlídání výjimek a souladu tak závisí na ruční kontrole.
                   </p>
                 </div>
               </div>
@@ -258,10 +254,10 @@ export const RecordManagementPage: React.FC<RecordManagementPageProps> = ({
                     <AlertTriangle size={20} />
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 mb-3">
-                    Nikdo nechce mazat
+                    Nikdo nechce nic mazat
                   </h3>
                   <p className="text-sm text-gray-600 font-light leading-relaxed">
-                    Záznamy zůstávají déle, než pravidlo předpokládá. Archiv roste a organizace dál drží data, u kterých je potřeba posoudit, jestli důvod k uchování ještě trvá.
+                    Záznamy zůstávají déle, než pravidla a zákony vyžadují. Archiv roste a ztrácí se přehled nad tím co skutečně firma ještě potřebuje evidovat.
                   </p>
                 </div>
               </div>
@@ -275,10 +271,10 @@ export const RecordManagementPage: React.FC<RecordManagementPageProps> = ({
                     <CheckSquare size={20} />
                   </div>
                   <h3 className="text-lg font-bold text-gray-900 mb-3">
-                    Skartaci je potřeba také doložit
+                    Chybějící auditní stopa
                   </h3>
                   <p className="text-sm text-gray-600 font-light leading-relaxed">
-                    „Záznam jsme odstranili“ při zpětném prověření nestačí. Potřebujete, kterého záznamu se operace týkala a kdy proběhla.
+                    Samotné odstranění souboru při kontrole nestačí. Organizace musí být schopna zpětně doložit přesnou evidenci – jaký záznam, kdy a kým byl řádně vyřazen.
                   </p>
                 </div>
               </div>
