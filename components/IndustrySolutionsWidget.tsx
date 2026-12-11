@@ -142,15 +142,11 @@ export const IndustrySolutionsWidget: React.FC<IndustrySolutionsWidgetProps> = (
         {/* Section Header */}
         <ScrollReveal>
           <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 border border-blue-200/80 text-[#1a5bb5] text-xs font-semibold uppercase tracking-wider mb-4">
-              <ShieldCheck size={14} className="text-[#1a5bb5]" />
-              <span>Oborová specializace</span>
-            </div>
             <h2 className="text-2xl md:text-4xl font-semibold text-gray-900 tracking-tight mb-4">
-              Řešení pro váš obor
+              Řešení pro váš obor a oddělení
             </h2>
             <p className="text-gray-600 text-sm md:text-base leading-relaxed font-normal">
-              Prohlédněte si, jak SIESE řeší specifické procesní a regulatorní nároky ve vaší oblasti a jednotlivých odděleních.
+              Zjistěte, jak SIESE pomáhá zvládat specifické požadavky vašeho oboru i jednotlivých oddělení.
             </p>
           </div>
         </ScrollReveal>
