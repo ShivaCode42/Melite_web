@@ -84,11 +84,11 @@ const PARTNERSHIP_TYPES = [
 
 export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [modalSubject, setModalSubject] = useState<string>('Partnerský program MELITE');
+  const [modalSubject, setModalSubject] = useState<string>('Partnerský program');
   const [activeAnchor, setActiveAnchor] = useState<string>('#prehled');
 
   const openConsultation = (subject?: string) => {
-    setModalSubject(subject || 'Partnerský program MELITE');
+    setModalSubject(subject || 'Partnerský program');
     setIsModalOpen(true);
   };
 
@@ -105,6 +105,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) =>
   const subNavItems = [
     { label: 'Přehled', target: '#prehled' },
     { label: 'Proč s námi spolupracovat', target: '#vyhody' },
+    { label: 'Naši partneři', target: '#nasi-partneri' },
     { label: 'Typy partnerství', target: '#typy-partnerstvi' },
   ];
 
@@ -170,7 +171,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) =>
           <div className="max-w-2xl">
             <ScrollReveal direction="up" delay={50}>
               <span className="text-xs font-bold uppercase tracking-widest text-blue-200 block mb-3">
-                Partnerský program MELITE
+                Partnerský program
               </span>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-6 leading-[1.12] [text-wrap:balance]">
                 Společně přinášíme jistotu v digitálních dokumentech
@@ -185,7 +186,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) =>
 
             <ScrollReveal direction="up" delay={250}>
               <button
-                onClick={() => openConsultation('Partnerský program MELITE')}
+                onClick={() => openConsultation('Partnerský program')}
                 className="w-full sm:w-auto bg-white text-[#1a5bb5] hover:bg-blue-50 font-bold px-8 py-4 rounded-md text-base shadow-xl hover:shadow-2xl transition-all transform active:scale-95 inline-flex items-center justify-center gap-2"
               >
                 <span>Domluvit konzultaci</span>
@@ -250,7 +251,7 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) =>
                 </h2>
                 <div className="space-y-4 text-sm sm:text-base text-gray-700 leading-relaxed font-light">
                   <p>
-                    Organizace dnes potřebují nejen vytvářet a schvalovat dokumenty, ale také prokázat jejich pravost i po mnoha letech. Partnerský program MELITE propojuje naše vývojové a legislativní know-how s integrátory, dodavateli IT systémů a poradenskými firmami.
+                    Organizace dnes potřebují nejen vytvářet a schvalovat dokumenty, ale také prokázat jejich pravost i po mnoha letech. Partnerský program propojuje naše vývojové a legislativní know-how s integrátory, dodavateli IT systémů a poradenskými firmami.
                   </p>
                   <p>
                     Společně pomáháme klientům v telekomunikacích, financích, zdravotnictví, energetice i veřejné správě snižovat administrativní náklady a bezpečně chránit jejich nejcennější digitální záznamy.
@@ -306,8 +307,113 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) =>
         </div>
       </section>
 
-      {/* SECTION 3: PARTNERSHIP TYPES + OFFICIAL PARTNER SPOTLIGHT */}
-      <section id="typy-partnerstvi" className="py-16 md:py-20 bg-white">
+      {/* SECTION 3: PARTNERS WIDGET ("Naši partneři") */}
+      <section id="nasi-partneri" className="py-16 md:py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <ScrollReveal>
+            <div className="max-w-3xl mb-12">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#1a5bb5] block mb-3">
+                Partnerská síť
+              </span>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 tracking-tight mb-4 [text-wrap:balance]">
+                Naši partneři
+              </h2>
+              <p className="text-sm sm:text-base text-gray-600 leading-relaxed font-light">
+                Spolupracujeme se zkušenými technologickými a implementačními partnery, kteří organizacím pomáhají naplno využít potenciál našich produktů a přinášet tak maximální hodnotu jejich podnikání.
+              </p>
+            </div>
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Partner 1: Nesax */}
+            <ScrollReveal delay={0} className="h-full">
+              <div className="bg-white rounded-xl border border-blue-100 shadow-xs hover:shadow-md transition-all overflow-hidden h-full flex flex-col">
+                <div className="h-44 sm:h-48 px-8 py-6 bg-white border-b border-blue-100/80 flex items-center justify-center">
+                  <img
+                    src="/logo-C01swnAH.webp"
+                    alt="Nesax — oficiální implementační partner MELITE"
+                    className="w-[82%] max-h-28 object-contain"
+                  />
+                </div>
+                <div className="p-7 flex-1 flex flex-col">
+                  <h3 className="text-xl font-bold text-[#0d2346] mb-3">Nesax</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed font-light mb-6">
+                    Oficiální implementační partner platformy SIESE se zaměřením na podniková IT řešení, návrh infrastruktur a vývoj softwaru. Zajišťuje odborné nasazení, integrace i nepřetržitou technickou podporu pro firmy a veřejnou správu.
+                  </p>
+                  <a
+                    href="https://www.nesax.cz/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-[#1a5bb5] underline decoration-[#1a5bb5]/40 hover:decoration-[#1a5bb5] hover:text-blue-700 transition-colors w-fit"
+                  >
+                    <span>nesax.cz</span>
+                    <ExternalLink size={14} />
+                  </a>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Partner 2: Merit */}
+            <ScrollReveal delay={80} className="h-full">
+              <div className="bg-white rounded-xl border border-blue-100 shadow-xs hover:shadow-md transition-all overflow-hidden h-full flex flex-col">
+                <div className="h-44 sm:h-48 px-8 py-6 bg-white border-b border-blue-100/80 flex items-center justify-center">
+                  <img
+                    src="/assets/aistudio/image_28602_ded996a7.png"
+                    alt="MERIT GROUP — partner MELITE"
+                    className="w-[82%] max-h-28 object-contain rounded-lg"
+                  />
+                </div>
+                <div className="p-7 flex-1 flex flex-col">
+                  <h3 className="text-xl font-bold text-[#0d2346] mb-3">MERIT GROUP</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed font-light mb-6">
+                    Významný český poskytovatel komplexních ICT služeb, vlastního datacentra a cloudových řešení se sídlem v Olomouci. Spojuje automatizaci IT infrastruktury s kybernetickou bezpečností a nepřetržitou správou systémů.
+                  </p>
+                  <a
+                    href="https://www.merit.cz/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-[#1a5bb5] underline decoration-[#1a5bb5]/40 hover:decoration-[#1a5bb5] hover:text-blue-700 transition-colors w-fit"
+                  >
+                    <span>merit.cz</span>
+                    <ExternalLink size={14} />
+                  </a>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Partner 3: Com-Sys trade */}
+            <ScrollReveal delay={160} className="h-full">
+              <div className="bg-white rounded-xl border border-blue-100 shadow-xs hover:shadow-md transition-all overflow-hidden h-full flex flex-col">
+                <div className="h-44 sm:h-48 px-8 py-6 bg-white border-b border-blue-100/80 flex items-center justify-center">
+                  <img
+                    src="/assets/aistudio/logo-brand-1_447c89b2.png"
+                    alt="Com-Sys TRADE — partner MELITE"
+                    className="w-[85%] max-h-24 object-contain"
+                  />
+                </div>
+                <div className="p-7 flex-1 flex flex-col">
+                  <h3 className="text-xl font-bold text-[#0d2346] mb-3">Com-Sys TRADE</h3>
+                  <p className="text-sm text-gray-600 leading-relaxed font-light mb-6">
+                    Český systémový integrátor s tradicí od roku 1991 zaměřený na návrh IT infrastruktury, datových center a kybernetické bezpečnosti. Dodává podnikové informační systémy a komplexní ochranu sítí i dat.
+                  </p>
+                  <a
+                    href="https://www.comsys.cz/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex items-center gap-1.5 text-sm font-medium text-[#1a5bb5] underline decoration-[#1a5bb5]/40 hover:decoration-[#1a5bb5] hover:text-blue-700 transition-colors w-fit"
+                  >
+                    <span>comsys.cz</span>
+                    <ExternalLink size={14} />
+                  </a>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: PARTNERSHIP TYPES */}
+      <section id="typy-partnerstvi" className="py-16 md:py-20 bg-[#f8fbff] border-t border-blue-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal>
             <div className="max-w-3xl mb-12">
@@ -323,13 +429,13 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) =>
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-10">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {PARTNERSHIP_TYPES.map((type, idx) => {
               const Icon = type.icon;
               return (
                 <ScrollReveal key={type.title} delay={idx * 80} className="h-full">
-                  <div className="bg-[#f8fbff] rounded-2xl p-7 border border-blue-100 h-full flex flex-col">
-                    <div className="w-11 h-11 rounded-xl bg-white border border-blue-100 text-[#1a5bb5] flex items-center justify-center mb-5 shadow-sm">
+                  <div className="bg-white rounded-2xl p-7 border border-blue-100 shadow-xs h-full flex flex-col">
+                    <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-[#1a5bb5] flex items-center justify-center mb-5">
                       <Icon size={22} strokeWidth={1.8} />
                     </div>
                     <h3 className="text-xl font-bold text-gray-900 mb-3">
@@ -359,39 +465,6 @@ export const PartnersPage: React.FC<PartnersPageProps> = ({ onNavigateHome }) =>
               );
             })}
           </div>
-
-          {/* Official Implementation Partner Spotlight */}
-          <ScrollReveal delay={150}>
-            <div className="bg-white border border-blue-100 rounded-2xl p-6 sm:p-8 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="flex flex-col sm:flex-row items-center gap-6 text-center sm:text-left">
-                <div className="w-40 shrink-0 flex items-center justify-center bg-[#f8fbff] border border-blue-50 rounded-xl p-4">
-                  <img
-                    src="/logo-C01swnAH.webp"
-                    alt="Nesax — oficiální implementační partner MELITE"
-                    className="w-full h-auto object-contain max-h-12"
-                  />
-                </div>
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-widest text-[#1a5bb5] block mb-1">
-                    Oficiální implementační partner
-                  </span>
-                  <p className="text-sm sm:text-base text-gray-700 font-light leading-relaxed max-w-xl">
-                    Společnost <strong className="font-semibold text-gray-900">Nesax</strong> zajišťuje odbornou implementaci, integraci a podporu řešení MELITE u podnikových i institucionálních klientů.
-                  </p>
-                </div>
-              </div>
-
-              <a
-                href="https://www.nesax.cz/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-2 px-5 py-3 rounded-md border border-blue-200 text-[#1a5bb5] hover:bg-[#f0f7ff] text-sm font-semibold transition-colors"
-              >
-                <span>Navštívit nesax.cz</span>
-                <ExternalLink size={15} />
-              </a>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
     </div>

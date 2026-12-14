@@ -123,7 +123,7 @@ const App: React.FC = () => {
       currentPath === '/partneri' ||
       currentPath === '/partneri/'
     ) {
-      document.title = 'Pro partnery — Partnerský program MELITE a SIESE | MELITE';
+      document.title = 'Pro partnery — Partnerský program a SIESE | MELITE';
     } else if (currentPath.startsWith('/reseni/')) {
       const id = currentPath.replace('/reseni/', '').replace(/\/$/, '');
       const ind = INDUSTRY_DETAILS[id];
